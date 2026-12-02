@@ -1,8 +1,8 @@
 /* Service worker - Evrix Financeiro
    Cache só dos arquivos do próprio app (abre rápido e funciona o "shell" offline).
    Dados do Supabase e CDNs NÃO são cacheados. */
-const CACHE = 'evrix-fin-v2';
-const ARQUIVOS = ['./', './index.html', './mobile.css', './banco.css', './pwa.css', './app.js', './banco.js', './pwa.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'evrix-fin-v3';
+const ARQUIVOS = ['./', './index.html', './mobile.css', './banco.css', './pwa.css', './auth.css', './app.js', './auth.js', './banco.js', './pwa.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
     e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(ARQUIVOS.map(a => c.add(a)))).then(() => self.skipWaiting()));
