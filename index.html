@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="auth-lock">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -830,11 +830,40 @@ td:nth-child(2){
     <link rel="stylesheet" href="mobile.css?v=3">
     <link rel="stylesheet" href="banco.css?v=3">
     <link rel="stylesheet" href="pwa.css?v=1">
+    <link rel="stylesheet" href="auth.css?v=1">
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+<div id="auth-screen" data-estado="carregando">
+<div class="auth-card">
+<div class="auth-brand"><svg class="auth-logo" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M16 8v8m-4-5v5m-4-2v2M4 21h16a1 1 0 001-1V4a1 1 0 00-1-1H4a1 1 0 00-1 1v16a1 1 0 001 1z"></path></svg><div><b>EVRIX</b><small>FINANCEIRO</small></div></div>
+<div data-p="carregando" class="auth-load"><i class="auth-spin"></i></div>
+<form data-p="login" id="auth-form" novalidate>
+<h1 class="auth-titulo">Acesso restrito</h1>
+<p class="auth-sub">Entre com seu e-mail e senha para ver o painel.</p>
+<div class="form-grupo"><label for="auth-email">E-mail</label><input type="email" id="auth-email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></div>
+<div class="form-grupo"><label for="auth-senha">Senha</label><div class="auth-senha"><input type="password" id="auth-senha" autocomplete="current-password" required><button type="button" id="auth-olho" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+<button type="submit" class="btn-salvar" id="auth-entrar">Entrar</button>
+</form>
+<div data-p="bloqueado" class="auth-centro">
+<h1 class="auth-titulo">Painel bloqueado</h1>
+<p class="auth-quem" id="auth-quem"></p>
+<button type="button" class="auth-digital" id="auth-digital" aria-label="Desbloquear com a digital"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.864 4.243A7.5 7.5 0 0119.5 10.5c0 2.92-.556 5.709-1.568 8.268M5.742 6.364A7.465 7.465 0 004.5 10.5a7.464 7.464 0 01-1.15 3.993m1.989 3.559A11.209 11.209 0 008.25 10.5a3.75 3.75 0 117.5 0c0 .527-.021 1.049-.064 1.565M12 10.5a14.94 14.94 0 01-3.6 9.75m6.633-4.596a18.666 18.666 0 01-2.485 5.33"/></svg></button>
+<p class="auth-sub">Toque para desbloquear com a digital</p>
+<button type="button" class="auth-link" id="auth-usar-senha">Entrar com e-mail e senha</button>
+</div>
+<div data-p="ativar" class="auth-centro">
+<div class="auth-digital"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.864 4.243A7.5 7.5 0 0119.5 10.5c0 2.92-.556 5.709-1.568 8.268M5.742 6.364A7.465 7.465 0 004.5 10.5a7.464 7.464 0 01-1.15 3.993m1.989 3.559A11.209 11.209 0 008.25 10.5a3.75 3.75 0 117.5 0c0 .527-.021 1.049-.064 1.565M12 10.5a14.94 14.94 0 01-3.6 9.75m6.633-4.596a18.666 18.666 0 01-2.485 5.33"/></svg></div>
+<h1 class="auth-titulo">Ativar a digital?</h1>
+<p class="auth-sub">Da próxima vez você abre o app só com a digital do aparelho.</p>
+<button type="button" class="btn-salvar" id="auth-ativar">Ativar digital</button>
+<button type="button" class="auth-link" id="auth-pular">Agora não</button>
+</div>
+<p class="auth-msg" id="auth-msg" role="alert" hidden></p>
+</div>
+</div>
 
     <div class="container">
         
@@ -854,6 +883,7 @@ td:nth-child(2){
                 <button type="button" class="pwa-install" title="Instalar app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg><span>Instalar app</span></button>
                 <div class="bx-seg"><button type="button" class="on" data-v="projetos">Projetos</button><button type="button" data-v="banco">Conta</button></div>
                 <input type="month" id="filtro-mes" class="filtro-data">
+                <button type="button" class="auth-sair" title="Sair" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
             </div>
         </header>
 
@@ -1088,7 +1118,7 @@ td:nth-child(2){
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16 8v8m-4-5v5m-4-2v2M4 21h16a1 1 0 001-1V4a1 1 0 00-1-1H4a1 1 0 00-1 1v16a1 1 0 001 1z"/></svg>
                 <div><b>EVRIX</b><small>FINANCEIRO</small></div>
             </div>
-            <div class="m-ctrl"><button type="button" class="pwa-install" title="Instalar app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg><span>Instalar app</span></button><button type="button" class="m-modo" id="m-modo">Conta</button><input type="month" id="m-filtro-mes" class="m-month"></div>
+            <div class="m-ctrl"><button type="button" class="pwa-install" title="Instalar app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg><span>Instalar app</span></button><button type="button" class="m-modo" id="m-modo">Conta</button><input type="month" id="m-filtro-mes" class="m-month"><button type="button" class="auth-sair" title="Sair" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div>
         </header>
 
         <main class="m-main">
@@ -1256,7 +1286,8 @@ td:nth-child(2){
         atualizarSubcategorias();
     </script>
 
-    <script src="app.js?v=2"></script>
+    <script src="app.js?v=3"></script>
+    <script src="auth.js?v=1"></script>
     <script src="banco.js?v=4"></script>
     <script src="pwa.js?v=1"></script>
 </body>
