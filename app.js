@@ -55,7 +55,7 @@ function toast(msg, erro = false) {
 // ---------- Init ----------
 document.addEventListener("DOMContentLoaded", () => {
     setMes(mesAtual(), false);
-    carregarDashboard();
+    if (window.Auth) Auth.aoLiberar(carregarDashboard); else carregarDashboard();
 
     $("filtro-mes").addEventListener("change", e => setMes(e.target.value));
     $("m-filtro-mes").addEventListener("change", e => setMes(e.target.value));
